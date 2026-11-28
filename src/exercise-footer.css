@@ -33,7 +33,9 @@
 .speak-exercise .mic{flex-shrink:0;margin:auto auto var(--exercise-action-gap)}
 .speak-exercise .mic.completed{visibility:hidden;pointer-events:none}
 .chatbot-result{height:var(--exercise-footer-space);padding-top:var(--exercise-action-gap)}
-.pairs{padding-bottom:var(--exercise-footer-space)}
+.pairs{padding-bottom:var(--exercise-footer-space);align-items:stretch}
+.pairs .pair-column{display:grid;grid-auto-rows:minmax(52px,1fr)}
+.pairs .pair-card{height:100%;min-height:52px}
 .pairs-result .inline-result{width:100%}
 .swipe-action-slot{height:var(--exercise-footer-space)}
 .correction-bottom{height:calc(45px + var(--exercise-footer-space));grid-template-rows:45px var(--exercise-footer-space);flex:none}
