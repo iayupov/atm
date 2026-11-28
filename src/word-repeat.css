@@ -1,11 +1,14 @@
-.word-repeat-demo .swipe-deck-area{margin-top:auto}
-.word-repeat-demo .swipe-deck>i,.word-repeat-demo .swipe-next-card,.word-repeat-demo .swipe-empty{border-radius:50%}
-.word-repeat-card{position:absolute;z-index:2;left:1px;bottom:16px;width:230px;height:230px;border:2px solid #4a465f;border-radius:50%;background:#29263b;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:1000;box-shadow:0 13px 30px rgba(0,0,0,.34);transition:transform .36s ease-in,background-color .16s,border-color .16s}
+.word-repeat-carousel{position:relative;flex:1;min-height:230px;width:calc(100% + 48px);margin-left:-24px;overflow:hidden}
+.word-repeat-position{position:absolute;top:50%;left:50%;width:230px;height:230px;transform:translate(-50%,-50%) scale(1);transition:left .5s cubic-bezier(.4,0,.2,1),transform .5s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.word-repeat-position.left{left:-26.8333px;transform:translate(-50%,-50%) scale(.7)}
+.word-repeat-position.right{left:calc(100% + 26.8333px);transform:translate(-50%,-50%) scale(.7)}
+.word-repeat-position.far-left{left:-230px;transform:translate(-50%,-50%) scale(.7)}
+.word-repeat-position.far-right{left:calc(100% + 230px);transform:translate(-50%,-50%) scale(.7)}
+.word-repeat-card{position:relative;width:230px;height:230px;border:2px solid #4a465f;border-radius:50%;background:#29263b;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:1000;box-shadow:0 13px 30px rgba(0,0,0,.34);transition:background-color .16s,border-color .16s}
 .word-repeat-mic{position:absolute;bottom:30px;width:28px;height:28px;color:#c4a4ff;animation:word-repeat-listening .8s ease-in-out infinite}
 .word-repeat-card.correct,.word-repeat-card.passed{color:#73ffad;border-color:#4dff92;background:#245d42}
 .word-repeat-card.wrong,.word-repeat-card.failed{color:#ff87a9;border-color:#ff4f87;background:#472735}
 .word-repeat-card.wrong{animation:word-repeat-no .55s ease-in-out}
-.word-repeat-card.flying{transform:translateX(460px) rotate(18deg)}
 @keyframes word-repeat-listening{50%{opacity:.25}}
 @keyframes word-repeat-no{0%,100%{transform:translateX(0)}15%,45%,75%{transform:translateX(-10px)}30%,60%,90%{transform:translateX(10px)}}
-@media(prefers-reduced-motion:reduce){.word-repeat-card{transition:none}.word-repeat-card.wrong,.word-repeat-mic{animation:none}}
+@media(prefers-reduced-motion:reduce){.word-repeat-position,.word-repeat-card{transition:none}.word-repeat-card.wrong,.word-repeat-mic{animation:none}}

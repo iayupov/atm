@@ -38,7 +38,7 @@ export default function WordRepeatDemo() {
         setAttempt(0)
         setPhase('listening')
       }
-    }, phase === 'listening' ? 3000 : phase === 'flying' ? 360 : 1000)
+    }, phase === 'listening' ? 3000 : phase === 'flying' ? 500 : 1000)
     return () => {
       window.clearTimeout(timer)
       feedback?.pause()
@@ -48,15 +48,19 @@ export default function WordRepeatDemo() {
 
   return <div className="groups-swipe-demo word-repeat-demo">
     <div className="demo-heading"><h2>Повтори слова вслух</h2></div>
-    <div className="swipe-deck-area">
-      {word ? <div className="swipe-deck">
-        <i aria-hidden="true"/>
-        <div className="swipe-next-card" aria-hidden="true">{words[index + 1]}</div>
-        <div key={index} className={`word-repeat-card ${phase} ${phase === 'flying' ? failed ? 'failed' : 'passed' : ''}`} role="status" aria-live="polite" aria-label={`${word}. ${phase === 'listening' ? 'Запись, попытка ' + (attempt + 1) : failed ? 'Неверно' : 'Верно'}`}>
-          <span>{word}</span>
-          {phase === 'listening' && <Mic className="word-repeat-mic" aria-hidden="true"/>}
+    <div className="word-repeat-carousel">
+      {word && words.map((text, cardIndex) => {
+        const offset = cardIndex - index - (phase === 'flying' ? 1 : 0)
+        const position = offset === 0 ? 'center' : offset === 1 ? 'left' : offset > 1 ? 'far-left' : offset === -1 ? 'right' : 'far-right'
+        const active = cardIndex === index
+        const result = cardIndex < index || (active && phase === 'flying') ? cardIndex === 2 ? 'failed' : 'passed' : active ? phase : ''
+        return <div key={cardIndex} className={`word-repeat-position ${position}`} aria-hidden={!active}>
+          <div className={`word-repeat-card ${result}`} role={active ? 'status' : undefined} aria-live={active ? 'polite' : undefined} aria-label={active ? `${text}. ${phase === 'listening' ? 'Запись, попытка ' + (attempt + 1) : failed ? 'Неверно' : 'Верно'}` : undefined}>
+            <span>{text}</span>
+            {active && phase === 'listening' && <Mic className="word-repeat-mic" aria-hidden="true"/>}
+          </div>
         </div>
-      </div> : <div className="swipe-empty"><span>бетте</span></div>}
+      })}
     </div>
     <div className="swipe-action-slot"><ExerciseFooter>{!word && <button className="swipe-complete" aria-label="Далее" onClick={() => {}}><ArrowRight/></button>}</ExerciseFooter></div>
   </div>
