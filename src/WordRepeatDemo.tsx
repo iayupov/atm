@@ -3,7 +3,15 @@ import { ArrowRight, Mic } from 'lucide-react'
 import { ExerciseFooter } from './ExerciseFooter'
 import './word-repeat.css'
 
-const words = ['Начар', 'Шәп', 'Күңелсез', 'Яхшы', 'Ярыйсы', 'Әйбәт']
+const wordAudio: Record<string, string> = {
+  'начар': 'asr_nachar.mp3',
+  'шәп': 'asr_shep.mp3',
+  'күңелсез': 'asr_kungelsez.mp3',
+  'яхшы': 'asr_yakhshi.mp3',
+  'ярыйсы': 'asr_yariysy.mp3',
+  'әйбәт': 'asr_eibet.mp3',
+}
+const words = Object.keys(wordAudio)
 type Phase = 'listening' | 'correct' | 'wrong' | 'flying'
 
 export default function WordRepeatDemo() {
@@ -16,12 +24,10 @@ export default function WordRepeatDemo() {
   useEffect(() => {
     if (!word) return
     let feedback: HTMLAudioElement | undefined
-    // Temporary browser voice until recorded word audio is supplied.
-    if (phase === 'listening' && 'speechSynthesis' in window) {
-      const utterance = new SpeechSynthesisUtterance(word)
-      utterance.lang = 'tt-RU'
-      utterance.rate = 0.85
-      window.speechSynthesis.speak(utterance)
+    let pronunciation: HTMLAudioElement | undefined
+    if (phase === 'listening') {
+      pronunciation = new Audio(`/assets/audio/${wordAudio[word]}`)
+      void pronunciation.play().catch(() => {})
     }
     if (phase === 'correct' || phase === 'wrong') {
       feedback = new Audio(`/assets/audio/${phase}.mp3`)
@@ -42,7 +48,7 @@ export default function WordRepeatDemo() {
     return () => {
       window.clearTimeout(timer)
       feedback?.pause()
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel()
+      pronunciation?.pause()
     }
   }, [word, phase, attempt, failed])
 
