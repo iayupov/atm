@@ -42,6 +42,9 @@
 .correction-action-slot{padding-top:var(--exercise-action-gap)}
 .chant-demo>.exercise-footer{margin-top:var(--exercise-action-gap)}
 .token-bank{padding-bottom:var(--exercise-action-gap)}
+.phrase-slots{margin:auto 0;flex:none}
+.phrase-line{border-radius:0;border-bottom:2px solid var(--panel)}
+.assemble-bottom{margin-top:0;flex:none}
 .demo-phone{position:relative}
 .image-grid button.answer-correct{background:#28794f;border-color:#4dff92}
 .image-grid button.answer-wrong{background:#682b3d;border-color:#ff4f87}
