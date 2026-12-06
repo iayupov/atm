@@ -1,0 +1,16 @@
+.endings-demo{display:flex;flex:1;min-height:0;flex-direction:column}
+.endings-stage{flex:1;min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.endings-meaning{font-size:14px;color:#aaa5be;margin:0 0 14px}
+.endings-word{display:flex;align-items:baseline;justify-content:center;font-size:26px;font-weight:800;white-space:nowrap}
+.endings-suffix{color:#86dfbd;animation:ending-appear .25s ease-out}
+.endings-blank{width:42px;height:27px;margin-left:3px;border-bottom:2px solid #229c72}
+.endings-explanation{min-height:40px;max-width:290px;margin:14px 0 0;font-size:13px;color:#aaa5be}
+.endings-options{flex:none;margin:0 0 var(--exercise-action-gap,16px);min-height:56px;justify-content:center}
+.endings-options button{min-width:68px;min-height:56px;padding:12px 16px}
+.endings-demo .endings-options button:disabled{opacity:1;cursor:default;color:#f7f4ff;background:#242235;border-color:#39364d}
+.endings-demo .endings-options button.correct{color:#86dfbd;border-color:#229c72;background:#163c34}
+.endings-demo .endings-options button.wrong{color:#ff7298;border-color:#ff3972;background:#512c40}
+.endings-action{background:#18865f;border:2px solid #72d5af;color:white;display:flex;align-items:center;justify-content:center}
+.endings-action.retry{background:#87304d;border-color:#ff7298}
+@keyframes ending-appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.endings-suffix{animation:none}}

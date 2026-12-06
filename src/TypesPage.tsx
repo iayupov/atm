@@ -3,11 +3,13 @@ import { ArrowRight, Check, CheckCheck, Clipboard, Pause, Play, RotateCcw, X } f
 
 import { ExerciseFooter } from './ExerciseFooter'
 import WordRepeatDemo from './WordRepeatDemo'
+import EndingsDemo from './EndingsDemo'
 
-type MechanicId='animation'|'fill'|'image'|'assemble'|'speak'|'pairs'|'chant'|'correction'|'groups'|'word-repeat'|'chatbot'
+type MechanicId='animation'|'fill'|'image'|'assemble'|'speak'|'pairs'|'chant'|'correction'|'groups'|'word-repeat'|'chatbot'|'endings'
 type Mechanic={id:MechanicId;number:string;title:string;caption:string;template:string;draft?:boolean;preview?:string}
 
 const mechanics:Mechanic[]=[
+ {id:'endings',number:'12',title:'Окончания',caption:'Два последовательных окончания к одному слову',draft:true,template:`Упражнение [номер]\nТип: окончания\n\nЗадание:\nДобавь правильное окончание\n\nСлово:\nкитап\n\nШаг 1\nЗначение: книги\nОтветы (правильный — первый):\n- лар\n- ләр\n- нар\n\nШаг 2\nЗначение: мои книги\nОтветы (правильный — первый):\n- ым\n- ем\n- га\n\nКомментарий:\n[пояснение для каждого шага]`},
  {id:'word-repeat',number:'11',title:'Повтор слов',caption:'Автоматическое повторение слов вслух',draft:true,template:`Упражнение [номер]\nТип: повтор слов\n\nЗадание:\nПовтори слова вслух\n\nАудио и текст:\n- [слово 1 и аудиофайл]\n- [слово 2 и аудиофайл]\n- [остальные слова]\n\nКомментарий:\n[если есть]`},
  {id:'animation',number:'01',title:'Анимация',caption:'Вступительная сценка перед уроком',preview:'/?typesPreview=introVideo',template:`Урок [номер и название]\nТип: анимация\n\nЗадание:\n[что должна показать анимация]\n\nСценарий:\n[последовательность действий и реплик]\n\nКомментарий:\n[если есть]`},
  {id:'fill',number:'02',title:'Выбор',caption:'Слово, окончание или ответ из вариантов',preview:'/?typesPreview=lesson&lesson=weather&exercise=0',template:`Упражнение [номер]\nТип: выбор / аудио + пропуск\n\nЗадание:\n[например: Выбери подходящее слово]\n\nТекст аудио:\n[текст на татарском]\n\nТекст:\n[фраза с одним или несколькими пропусками —]\n\nКоличество правильных ответов:\n[число]\n\nОтветы:\n- [правильный ответ 1]\n- [правильный ответ 2, если нужен]\n- [неправильный вариант]\n- [неправильный вариант]\n\nКомментарий:\n[краткое объяснение]`},
@@ -28,10 +30,10 @@ wordOrderMechanic.template=wordOrderMechanic.template.replace('Тип: поря�
 const sentenceOrderMechanic=mechanics.find(item=>item.id==='chant')!
 sentenceOrderMechanic.title='Порядок предложений'
 
-const mechanicOrder:MechanicId[]=['animation','fill','image','assemble','chant','speak','word-repeat','pairs','correction','groups','chatbot']
+const mechanicOrder:MechanicId[]=['animation','fill','image','endings','assemble','chant','speak','word-repeat','pairs','correction','groups','chatbot']
 mechanics.sort((left,right)=>mechanicOrder.indexOf(left.id)-mechanicOrder.indexOf(right.id))
 
-const mechanicSlugs:Record<MechanicId,string>={animation:'animation',fill:'choice',image:'image-choice',assemble:'order',speak:'repeat',pairs:'pairs',chant:'chant',correction:'correction',groups:'groups','word-repeat':'word-repeat',chatbot:'chatbot'}
+const mechanicSlugs:Record<MechanicId,string>={endings:'endings',animation:'animation',fill:'choice',image:'image-choice',assemble:'order',speak:'repeat',pairs:'pairs',chant:'chant',correction:'correction',groups:'groups','word-repeat':'word-repeat',chatbot:'chatbot'}
 const mechanicFromPath=():MechanicId=>{const slug=window.location.pathname.split('/').filter(Boolean)[1];return (Object.entries(mechanicSlugs).find(([,value])=>value===slug)?.[0] as MechanicId|undefined)??'image'}
 
 export default function TypesPage(){
@@ -49,7 +51,7 @@ export default function TypesPage(){
  </div>
 }
 
-function Demo({mechanic}:{mechanic:Mechanic}){if(mechanic.preview)return <div className="demo-phone system-demo"><iframe key={mechanic.id} src={mechanic.preview} title={`Пример механики «${mechanic.title}»`}/></div>;return mechanic.id==='word-repeat'?<DemoShell><WordRepeatDemo/></DemoShell>:mechanic.id==='chant'?<ChantDemo/>:mechanic.id==='groups'?<GroupsDemo/>:<CorrectionDemo/>}
+function Demo({mechanic}:{mechanic:Mechanic}){if(mechanic.preview)return <div className="demo-phone system-demo"><iframe key={mechanic.id} src={mechanic.preview} title={`Пример механики «${mechanic.title}»`}/></div>;return mechanic.id==='endings'?<DemoShell><EndingsDemo/></DemoShell>:mechanic.id==='word-repeat'?<DemoShell><WordRepeatDemo/></DemoShell>:mechanic.id==='chant'?<ChantDemo/>:mechanic.id==='groups'?<GroupsDemo/>:<CorrectionDemo/>}
 function DemoShell({children}:{children:ReactNode}){return <div className="demo-phone"><header className="lesson-top"><div className="dots" aria-label="Упражнения урока">{Array.from({length:21},(_,i)=><button type="button" className={i<3?'correct':i===3?'current':''} aria-label={`Упражнение ${i+1}`} aria-current={i===3?'step':undefined} key={i}/>)}</div><button type="button" aria-label="Закрыть урок"><X/></button></header><div className="demo-body">{children}</div></div>}
 function DemoHeading({title,hideLabel=false}:{title:string;hideLabel?:boolean}){return <div className="demo-heading">{!hideLabel&&<small>УПРАЖНЕНИЕ</small>}<h2>{title}</h2></div>}
 function ChantDemo(){
