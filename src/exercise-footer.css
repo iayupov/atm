@@ -32,6 +32,16 @@
 .speak-result-slot{height:var(--exercise-action-height);min-height:var(--exercise-action-height);flex-basis:var(--exercise-action-height)}
 .speak-exercise .mic{flex-shrink:0;margin:auto auto var(--exercise-action-gap)}
 .speak-exercise .mic.completed{visibility:hidden;pointer-events:none}
+.lesson-body:has(.speak-exercise){padding-bottom:15px}
+.speak-exercise{container-type:size}
+.speak-character{display:flex;justify-content:center;flex:none;margin:58px auto 40px}
+.speak-character .mascot.mascot-image{width:180px;height:180px;object-fit:contain}
+.speak-exercise .speak-example{display:flex;align-items:center;gap:5px;align-self:center;width:fit-content;max-width:100%;min-height:46px;flex:none;margin:0 0 20px;padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:transparent;color:var(--gold);font-size:17px;line-height:1.4;text-align:left}
+.speak-example>svg{width:16px;height:18px;flex:none;fill:none;stroke:currentColor}
+.speak-example.is-playing>svg{animation:instruction-glow .72s ease-in-out infinite}
+.speak-words{min-width:0;overflow-wrap:anywhere}
+@container(max-height:540px){.speak-character{margin-top:18px;margin-bottom:24px}.speak-character .mascot.mascot-image{width:150px;height:150px}}
+@container(max-height:420px){.speak-character{margin-top:4px;margin-bottom:12px}.speak-character .mascot.mascot-image{width:100px;height:100px}.speak-exercise .speak-example{margin-bottom:12px}}
 .chatbot-result{height:var(--exercise-footer-space);padding-top:var(--exercise-action-gap)}
 .pairs{padding-bottom:var(--exercise-footer-space);align-items:stretch}
 .pairs .pair-column{display:grid;grid-auto-rows:minmax(52px,1fr)}
