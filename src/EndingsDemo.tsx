@@ -22,9 +22,11 @@ export default function EndingsDemo(){
   locked.current=true;setAnswer(value)
   const correct=value===current.correct
   feedback.current?.pause()
-  feedback.current=new Audio(`/assets/audio/${correct?(step===0?'endings-step-ding':'correct'):'wrong'}.mp3`)
-  feedback.current.volume=correct?0.5:1
-  void feedback.current.play().catch(()=>{})
+  if(!correct||step===0){
+   feedback.current=new Audio(`/assets/audio/${correct?'endings-step-ding':'wrong'}.mp3`)
+   feedback.current.volume=correct?0.5:1
+   void feedback.current.play().catch(()=>{})
+  }
   audio.current?.pause()
   if(correct&&current.audio){
    const playback=new Audio(current.audio)
