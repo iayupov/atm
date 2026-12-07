@@ -1,6 +1,6 @@
 .endings-demo{display:flex;flex:1;min-height:0;flex-direction:column}
 .endings-stage{flex:1;min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-.endings-meaning{font-size:14px;color:#aaa5be;margin:0 0 14px}
+.endings-meaning{font-size:14px;color:#aaa5be;margin:14px 0 0}
 .endings-word{display:flex;align-items:baseline;justify-content:center;font-size:26px;font-weight:800;white-space:nowrap}
 .endings-suffix{color:#86dfbd;animation:ending-appear .25s ease-out}
 .endings-blank{width:42px;height:27px;margin-left:3px;border-bottom:2px solid #229c72}
