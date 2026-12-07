@@ -5,7 +5,7 @@ import { exercises, salemExercises, type Exercise } from './lessonData'
 type Screen='map'|'rating'|'profile'|'introVideo'|'lesson'|'lessonComplete'|'moduleComplete'; type Feedback='none'|'correct'|'retry'|'revealed'; type ExerciseResult='none'|'correct'|'wrong'
 const weatherIcon:Record<string,string>={солнечно:'☀️',облачно:'☁️',дождливо:'🌧️',ветрено:'🌪️',холодно:'❄️',тепло:'🌡️'}
 const salemIcon:Record<string,string>={'яхшы':'🙂','шәп':'👍','ярыйсы':'😐','начар':'👎','Шәп':'👍','Начар':'👎','Әкәмәт!':'😲','Сәлам!':'👋','Хәлләр ничек?':'❓'}
-const motivations=['Афәрин!','Шәп!','Яхшы!','Машалла!','Бик күркәм!','Искиткеч!','Сөбханалла!','Көчле!','Әйбәт!','Ару!','Тиешенчә!']
+import { motivations } from './motivations'
 const lessonCharacters=['character-3.png','character-1.png','character-5.png','character-2.png','character-4.png']
 // Reversible mobile experiment: set to false to restore the previous layout and disable fullscreen requests.
 const MOBILE_ADAPTIVE_UI=true

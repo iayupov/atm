@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, RotateCcw } from 'lucide-react'
 import { ExerciseFooter } from './ExerciseFooter'
+import { motivations } from './motivations'
 import './endings.css'
 
 const steps = [
@@ -11,6 +12,7 @@ const steps = [
 export default function EndingsDemo(){
  const [step,setStep]=useState(0),[suffixes,setSuffixes]=useState<string[]>([]),[answer,setAnswer]=useState(''),[attempt,setAttempt]=useState(0)
  const [state,setState]=useState<'ready'|'success'|'wrong'|'revealed'|'done'>('ready')
+ const [motivation]=useState(()=>motivations[Math.floor(Math.random()*motivations.length)])
  const timer=useRef<number|undefined>(undefined),audio=useRef<HTMLAudioElement|null>(null),feedback=useRef<HTMLAudioElement|null>(null),locked=useRef(false)
  useEffect(()=>()=>{window.clearTimeout(timer.current);feedback.current?.pause();if(audio.current){audio.current.onended=null;audio.current.onerror=null;audio.current.pause();audio.current=null}},[])
  const current=steps[step]
@@ -20,7 +22,8 @@ export default function EndingsDemo(){
   locked.current=true;setAnswer(value)
   const correct=value===current.correct
   feedback.current?.pause()
-  feedback.current=new Audio(`/assets/audio/${correct?'correct':'wrong'}.mp3`)
+  feedback.current=new Audio(`/assets/audio/${correct?(step===0?'endings-step-ding':'correct'):'wrong'}.mp3`)
+  feedback.current.volume=correct?0.5:1
   void feedback.current.play().catch(()=>{})
   audio.current?.pause()
   if(correct&&current.audio){
@@ -40,6 +43,6 @@ export default function EndingsDemo(){
   <div className="demo-heading"><h2>Добавь правильное окончание</h2></div>
   <div className="endings-stage" aria-live="polite"><div className="endings-word"><span>китап</span>{suffixes.map((suffix,index)=><span className="endings-suffix" key={index}>{suffix}</span>)}{state!=='done'&&state!=='success'&&state!=='revealed'&&<span className="endings-blank"/>}</div><p className="endings-meaning">{current.meaning}</p><p className="endings-explanation">{state==='revealed'?current.explanation:''}</p></div>
   <div className="demo-chips endings-options">{current.choices.map(value=><button key={`${step}-${value}`} disabled={state!=='ready'} className={value===answer?(value===current.correct?'correct':'wrong'):state==='revealed'&&value===current.correct?'correct':''} onClick={()=>choose(value)}>-{value}</button>)}</div>
-  <ExerciseFooter>{state==='wrong'?<button className="endings-action retry" aria-label="Снова" onClick={()=>{setAnswer('');setState('ready');locked.current=false}}><RotateCcw/></button>:state==='revealed'||state==='done'?<button className="endings-action" aria-label={state==='done'?'Далее':'Продолжить'} onClick={state==='revealed'?advance:()=>{}}><ArrowRight/></button>:null}</ExerciseFooter>
+  <ExerciseFooter>{state==='wrong'?<button className="endings-action retry" aria-label="Снова" onClick={()=>{setAnswer('');setState('ready');locked.current=false}}><RotateCcw/></button>:state==='revealed'||state==='done'?<button className="endings-action" aria-label={state==='done'?'Далее':'Продолжить'} onClick={state==='revealed'?advance:()=>{}}>{state==='done'&&answer===current.correct&&<span>{motivation}</span>}<ArrowRight/></button>:null}</ExerciseFooter>
  </div>
 }
