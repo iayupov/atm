@@ -4,23 +4,32 @@ import { ExerciseFooter } from './ExerciseFooter'
 import './endings.css'
 
 const steps = [
- { choices:['ләр','лар','нар'], correct:'лар', meaning:'книги', explanation:'После твёрдых гласных: -лар. Китаплар — книги.' },
- { choices:['ем','K','ым'], correct:'ым', meaning:'мои книги', explanation:'-ым обозначает «мои»: китапларым — мои книги.' },
+ { choices:['ләр','лар','нар'], correct:'лар', meaning:'книги', audio:'/assets/audio/kitaplar.mp3', explanation:'После твёрдых гласных: -лар. Китаплар — книги.' },
+ { choices:['ем','ка','ым'], correct:'ым', meaning:'мои книги', explanation:'-ым обозначает «мои»: китапларым — мои книги.' },
 ]
 
 export default function EndingsDemo(){
  const [step,setStep]=useState(0),[suffixes,setSuffixes]=useState<string[]>([]),[answer,setAnswer]=useState(''),[attempt,setAttempt]=useState(0)
  const [state,setState]=useState<'ready'|'success'|'wrong'|'revealed'|'done'>('ready')
  const timer=useRef<number|undefined>(undefined),audio=useRef<HTMLAudioElement|null>(null),locked=useRef(false)
- useEffect(()=>()=>{window.clearTimeout(timer.current);audio.current?.pause()},[])
+ useEffect(()=>()=>{window.clearTimeout(timer.current);if(audio.current){audio.current.onended=null;audio.current.onerror=null;audio.current.pause();audio.current=null}},[])
  const current=steps[step]
  const advance=()=>{if(step===steps.length-1){setState('done');return}setStep(step+1);setAnswer('');setAttempt(0);setState('ready');locked.current=false}
  const choose=(value:string)=>{
   if(locked.current)return
   locked.current=true;setAnswer(value)
   const correct=value===current.correct
-  audio.current?.pause();audio.current=new Audio(`/assets/audio/${correct?'correct':'wrong'}.mp3`);void audio.current.play().catch(()=>{})
-  if(correct){setSuffixes(previous=>[...previous,value]);setState('success');timer.current=window.setTimeout(advance,700)}
+  audio.current?.pause()
+  const playback=new Audio(correct&&current.audio?current.audio:`/assets/audio/${correct?'correct':'wrong'}.mp3`)
+  audio.current=playback
+  if(correct&&current.audio){
+   let finished=false
+   const finish=()=>{if(finished||audio.current!==playback)return;finished=true;window.clearTimeout(timer.current);playback.onended=null;playback.onerror=null;playback.pause();advance()}
+   playback.onended=finish;playback.onerror=finish
+   timer.current=window.setTimeout(finish,10000)
+   void playback.play().catch(finish)
+  }else void playback.play().catch(()=>{})
+  if(correct){setSuffixes(previous=>[...previous,value]);setState('success');if(!current.audio)timer.current=window.setTimeout(advance,700)}
   else if(attempt===0){setAttempt(1);setState('wrong')}
   else{setSuffixes(previous=>[...previous,current.correct]);setState('revealed')}
  }
