@@ -48,8 +48,6 @@
 .pairs .pair-card{height:100%;min-height:52px}
 .pairs-result .inline-result{width:100%}
 .swipe-action-slot{height:var(--exercise-footer-space)}
-.correction-bottom{height:calc(45px + var(--exercise-footer-space));grid-template-rows:45px var(--exercise-footer-space);flex:none}
-.correction-action-slot{padding-top:var(--exercise-action-gap)}
 .chant-demo>.exercise-footer{margin-top:var(--exercise-action-gap)}
 .token-bank{padding-bottom:var(--exercise-action-gap)}
 .phrase-slots{margin:auto 0;flex:none}
@@ -58,5 +56,4 @@
 .demo-phone{position:relative}
 .image-grid button.answer-correct{background:#28794f;border-color:#4dff92}
 .image-grid button.answer-wrong{background:#682b3d;border-color:#ff4f87}
-.correction-options button.wrong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 @media(prefers-reduced-motion:reduce){.exercise-footer *{transition:none}}
